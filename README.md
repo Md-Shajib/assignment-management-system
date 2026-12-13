@@ -278,3 +278,155 @@ The system follows the following business rules:
 # 📝 License
 
 This project was developed as part of the **Assistant Software Engineer Recruitment Project** for **OnnoRokom Projukti Limited** and is intended for evaluation purposes.
+
+
+
+---------------------
+
+
+# 🚀 Day 30 of 60 — TypeScript: Writing Safer JavaScript
+
+JavaScript দিয়ে application তৈরি করা সহজ। কিন্তু application বড় হওয়ার সঙ্গে সঙ্গে unexpected bugs, incorrect data types এবং maintenance complexity বাড়তে থাকে।
+
+ধরুন, একটি HRM system-এ employee salary number হওয়ার কথা, কিন্তু ভুল করে string চলে এলো। JavaScript সবসময় development time-এ এই ভুল ধরতে পারবে না।
+
+এখানেই TypeScript গুরুত্বপূর্ণ।
+
+## 1. What is TypeScript?
+
+TypeScript হলো JavaScript-এর উপর তৈরি একটি programming language, যা static type checking যুক্ত করে।
+
+```typescript
+function calculateSalary(
+  basic: number,
+  bonus: number
+): number {
+  return basic + bonus;
+}
+
+calculateSalary(30000, 5000); // Valid
+calculateSalary(30000, "5000"); // Type Error
+```
+
+এতে অনেক ভুল application run করার আগেই ধরা যায়।
+
+## 2. Interface and Type
+
+Production application-এ data structure predictable হওয়া জরুরি।
+
+```typescript
+interface Employee {
+  id: number;
+  name: string;
+  salary: number;
+  department: string;
+  isActive: boolean;
+}
+```
+
+এখন Employee object তৈরি করলে TypeScript নির্দিষ্ট structure অনুসরণ করতে বলবে।
+
+**Real-life use:** Employee, User, Product, Order বা API response-এর data structure define করতে।
+
+## 3. Union Types
+
+একটি variable একাধিক নির্দিষ্ট type-এর value গ্রহণ করতে পারে।
+
+```typescript
+type Status = "active" | "on_leave" | "resigned";
+
+function updateStatus(status: Status) {
+  console.log(status);
+}
+```
+
+এখন `"pending"` পাঠালে TypeScript error দেখাবে।
+
+**Real-life use:** Order status, payment status, employee status ইত্যাদি।
+
+## 4. Generics
+
+একই response structure বিভিন্ন API-তে ব্যবহার করতে চাইলে Generics কাজে আসে।
+
+```typescript
+interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+}
+
+interface Employee {
+  id: number;
+  name: string;
+}
+
+const response: ApiResponse<Employee[]> = {
+  success: true,
+  data: [
+    { id: 1, name: "Rahim" },
+    { id: 2, name: "Karim" }
+  ]
+};
+```
+
+এখানে `T` একটি reusable type placeholder।
+
+**Real-life use:** API responses, pagination, reusable components এবং utility functions।
+
+## 5. TypeScript with React
+
+React component-এর props type define করা যায়:
+
+```tsx
+interface EmployeeProps {
+  name: string;
+  designation: string;
+}
+
+function EmployeeCard({ name, designation }: EmployeeProps) {
+  return <div>{name} - {designation}</div>;
+}
+```
+
+এতে component ব্যবহার করার সময় ভুল বা missing props সহজেই ধরা যায়।
+
+## 6. Important Concepts to Learn
+
+- Basic Types and Type Inference
+- Interface vs Type
+- Union and Intersection Types
+- Optional Properties
+- Generics
+- Type Narrowing
+- Utility Types: `Partial`, `Pick`, `Omit`
+- `any` vs `unknown`
+
+**Important:** TypeScript compile-time type checking দেয়। API থেকে আসা external data runtime-এ validate করতে Zod-এর মতো validation library ব্যবহার করা যেতে পারে।
+
+## 7. Interview Questions
+
+1. JavaScript এবং TypeScript-এর মধ্যে পার্থক্য কী?
+2. Interface এবং Type কখন ব্যবহার করবেন?
+3. `any` এবং `unknown`-এর পার্থক্য কী?
+4. Generics কী এবং কেন প্রয়োজন?
+5. TypeScript কি runtime error prevent করতে পারে?
+
+## Today's Practical Challenge
+
+একটি Employee Management System-এর জন্য:
+
+1. Employee interface তৈরি করুন।
+2. Employment status-এর জন্য Union Type ব্যবহার করুন।
+3. Generic API Response তৈরি করুন।
+4. Employee data return করার একটি typed function লিখুন।
+
+---
+
+**Today's Key Takeaway:**
+
+TypeScript শুধু code-এর error কমায় না; এটি বড় application-এ consistency, maintainability এবং team collaboration উন্নত করে।
+
+একজন professional developer-এর কাজ শুধু code লেখা নয়, বরং এমন code লেখা যা ভবিষ্যতেও সহজে maintain করা যায়।
+
+**Next: Day 31 — React Architecture: Building Scalable Frontend Applications.**
+
+#TypeScript #JavaScript #ReactJS #FrontendDevelopment #SoftwareEngineering #WebDevelopment #60DaysChallenge #JobPreparation
